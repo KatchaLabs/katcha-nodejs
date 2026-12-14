@@ -11,14 +11,14 @@ Sign up at [Katcha](https://docs.katcha.eu/) to get your sitekey today. You need
 
 Install using npm:
 
-`npm i katcha-nodejs`
+`npm i @katcha/nodejs`
 
 ## Usage
 
 Before doing anything, please read the [documentation](https://docs.katcha.eu/).
 
 ```javascript
-const katcha = require("katcha-nodejs");
+const katcha = require("@katcha/nodejs");
 // Verify challenge
 katcha.verify(
   secret_key = "YOUR SECRET_KEY",

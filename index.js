@@ -4,7 +4,7 @@ const verify = async (secret_key, site_key, challenge_id) => {
   try {
     const endpoint = new URL(process.env.KATCHA_VERIFY_URL);
     if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password ||
-        !secret_key || !site_key || typeof challenge_id !== "string" || !challenge_id.trim()) {
+        ![secret_key, site_key, challenge_id].every(value => typeof value === "string" && value.trim())) {
       return false;
     }
     const response = await fetch(endpoint, {
@@ -28,7 +28,12 @@ const displayCaptcha = (
   color = null,
   lang = "fa"
 ) => {
-  return `<div class=katcha data-site-key=${site_key} data-color=${color} data-size=${size} data-theme=${theme} data-lang=${lang} data-callback=${callback}></div>`;
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const attributes = { "site-key": site_key, color, size, theme, lang, callback };
+  const data = Object.entries(attributes)
+    .filter(([, value]) => value != null)
+    .map(([name, value]) => `data-${name}="${String(value).replace(/[&<>"']/g, character => entities[character])}"`);
+  return `<div class="katcha" ${data.join(" ")}></div>`;
 };
 
 const display_tag = () => {

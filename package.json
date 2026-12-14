@@ -1,13 +1,15 @@
 {
-  "name": "katcha-nodejs",
-  "version": "1.0.7",
+  "name": "@katcha/nodejs",
+  "publishConfig": { "access": "public" },
+  "version": "1.0.8",
   "description": "",
   "main": "index.js",
+  "files": ["index.js"],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Katcha",
   "license": "ISC",
   "engines": {
     "node": ">=18"
