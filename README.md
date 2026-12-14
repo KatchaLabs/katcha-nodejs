@@ -15,24 +15,25 @@ Install using npm:
 
 ## Usage
 
-Before doing anything, please read the [documentation](https://docs.katcha.eu/).
+Set `KATCHA_VERIFY_URL` in the server environment to the HTTPS verification URL
+provided by your Katcha operator. Keep your secret key on the server.
 
 ```javascript
 const katcha = require("@katcha/nodejs");
 // Verify challenge
-katcha.verify(
-  secret_key = "YOUR SECRET_KEY",
-  site_key = "YOUR_SITE_KEY",
-  challenge_id = "YOUR_CHALLENGE_ID"
-).then((data) => {
-  console.log(data);
-});
+async function verifyForm(challengeToken) {
+  return katcha.verify(
+    process.env.KATCHA_SECRET_KEY,
+    process.env.KATCHA_SITE_KEY,
+    challengeToken
+  );
+}
 
 // Display API script tag
-katcha.display_tag()
+katcha.display_tag();
 
 // Display captcha HTML tag
-katcha.displayCaptcha(YOUR_SITE_KEY)
+katcha.displayCaptcha(process.env.KATCHA_SITE_KEY);
 ```
 
 ---
